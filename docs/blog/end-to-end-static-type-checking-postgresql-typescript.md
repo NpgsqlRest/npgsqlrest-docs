@@ -930,7 +930,7 @@ The architecture also pays off at runtime, because NpgsqlRest skips the overhead
 - **No serialization layer**: PostgreSQL's native JSON functions handle serialization
 - **Minimal memory allocation**: Optimized hot paths using buffer pooling
 
-In the [July 2026 benchmarks](/blog/benchmarks-2026-07/npgsqlrest), its SQL file source reaches 3,524 requests per second at 100 concurrent users on four dedicated cores — #2 of 20 services, ahead of Go, Bun, Deno, and Spring Boot, and more than 50% ahead of hand-written .NET endpoints on the same driver.
+In the [November 2026 benchmark](/blog/benchmarks-2026-11/), NpgsqlRest 4.1 with SQL files answers about 17,000 requests per second for rows of 23 typed columns at 100 concurrent users on four dedicated cores, is fourth of 31 services overall behind the two Go services and Bun, and is level with hand-written .NET endpoints on the same driver.
 
 ### Fewer Arrows
 

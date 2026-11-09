@@ -206,6 +206,18 @@ id,name,email
 - Multiple rows are concatenated (use `new_line` to delimit)
 - Use with `Content-Type` header to set appropriate media type
 
+## Content type
+
+Since version 4.1.1, a raw response has the content type `text/plain` unless the endpoint sets another one (before, it was `application/json`, although the body is not JSON). Set the content type you need with a response header:
+
+```sql
+comment on function export_users_csv() is
+'HTTP GET
+@raw
+@separator ,
+Content-Type: text/csv';
+```
+
 ## Related
 
 - [Comment Annotations Guide](../guide/annotations) - How annotations work

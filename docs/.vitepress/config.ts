@@ -70,6 +70,7 @@ const blogPostsSidebar = [
     text: 'Benchmarks & Comparisons',
     collapsed: false,
     items: [
+      { text: 'Benchmark 2026-11 (Series)', link: '/blog/benchmarks-2026-11/' },
       { text: 'Benchmark 2026-07 (Series)', link: '/blog/benchmarks-2026-07/' },
       { text: 'Benchmark 2026 (January)', link: '/blog/postgresql-rest-api-benchmark-2026' },
       { text: 'NpgsqlRest vs PostgREST vs Supabase', link: '/blog/npgsqlrest-vs-postgrest-supabase-comparison' },
@@ -336,6 +337,68 @@ ${items}
     ],
 
     sidebar: {
+      // Benchmark 2026-11 series: dedicated sidebar (longest-prefix match wins over /blog/)
+      '/blog/benchmarks-2026-11/': [
+        {
+          text: 'Benchmark 2026-11',
+          collapsed: false,
+          items: [
+            { text: 'Introduction', link: '/blog/benchmarks-2026-11/' },
+            { text: 'Overall Results', link: '/blog/benchmarks-2026-11/overall' },
+            { text: 'Find Your Platform', link: '/blog/benchmarks-2026-11/services' },
+            { text: 'Compare Any Two', link: '/blog/benchmarks-2026-11/compare' },
+          ]
+        },
+        {
+          text: 'Test Types',
+          collapsed: false,
+          items: [
+            { text: 'Data Types', link: '/blog/benchmarks-2026-11/data-types' },
+            { text: 'Minimal Request', link: '/blog/benchmarks-2026-11/minimal' },
+            { text: 'POST Body', link: '/blog/benchmarks-2026-11/post-body' },
+            { text: 'Nested JSON', link: '/blog/benchmarks-2026-11/nested-json' },
+            { text: 'Large Payload', link: '/blog/benchmarks-2026-11/large-payload' },
+            { text: 'Many Parameters', link: '/blog/benchmarks-2026-11/many-parameters' },
+            { text: 'Tables', link: '/blog/benchmarks-2026-11/tables' },
+          ]
+        },
+        {
+          text: 'Analysis',
+          collapsed: false,
+          items: [
+            { text: 'Resources', link: '/blog/benchmarks-2026-11/resources' },
+            { text: '.NET 10 and .NET 11', link: '/blog/benchmarks-2026-11/dotnet' },
+            { text: 'NpgsqlRest 4.1', link: '/blog/benchmarks-2026-11/npgsqlrest' },
+            { text: 'Data and Method', link: '/blog/benchmarks-2026-11/data' },
+          ]
+        },
+        {
+          text: 'By Platform',
+          collapsed: true,
+          items: [
+            { text: 'NpgsqlRest', link: '/blog/benchmarks-2026-11/services#npgsqlrest' },
+            { text: '.NET', link: '/blog/benchmarks-2026-11/services#net' },
+            { text: 'Go', link: '/blog/benchmarks-2026-11/services#go' },
+            { text: 'Rust', link: '/blog/benchmarks-2026-11/services#rust' },
+            { text: 'Java', link: '/blog/benchmarks-2026-11/services#java' },
+            { text: 'Node.js', link: '/blog/benchmarks-2026-11/services#node-js' },
+            { text: 'Bun and Deno', link: '/blog/benchmarks-2026-11/services#bun-and-deno' },
+            { text: 'Python', link: '/blog/benchmarks-2026-11/services#python' },
+            { text: 'PHP', link: '/blog/benchmarks-2026-11/services#php' },
+            { text: 'PostgREST', link: '/blog/benchmarks-2026-11/services#postgrest' },
+            { text: 'GraphQL (Hasura, PostGraphile)', link: '/blog/benchmarks-2026-11/services#graphql' },
+          ]
+        },
+        {
+          text: 'Source & Data (GitHub)',
+          collapsed: false,
+          items: [
+            { text: 'Benchmark repository', link: 'https://github.com/NpgsqlRest/pg_function_load_tests/tree/202611241439' },
+            { text: 'Dataset', link: 'https://github.com/NpgsqlRest/pg_function_load_tests/tree/202611241439/src/_k6/results/202611241439' },
+            { text: 'Previous round (July 2026)', link: '/blog/benchmarks-2026-07/' },
+          ]
+        },
+      ],
       // Benchmark 2026-07 series: dedicated sidebar (longest-prefix match wins over /blog/)
       '/blog/benchmarks-2026-07/': [
         {
@@ -394,7 +457,12 @@ ${items}
           text: 'Changelog',
           items: [
             { text: 'Overview', link: '/guide/changelog/' },
-            { text: 'v3.21.0 (Latest)', link: '/guide/changelog/v3.21.0' },
+            { text: 'v4.2.0 (Latest)', link: '/guide/changelog/v4.2.0' },
+            { text: 'v4.1.1', link: '/guide/changelog/v4.1.1' },
+            { text: 'v4.1.0', link: '/guide/changelog/v4.1.0' },
+            { text: 'v4.0.1', link: '/guide/changelog/v4.0.1' },
+            { text: 'v4.0.0', link: '/guide/changelog/v4.0.0' },
+            { text: 'v3.21.0', link: '/guide/changelog/v3.21.0' },
             { text: 'v3.20.0', link: '/guide/changelog/v3.20.0' },
             { text: 'v3.19.0', link: '/guide/changelog/v3.19.0' },
             { text: 'v3.18.2', link: '/guide/changelog/v3.18.2' },
@@ -732,8 +800,8 @@ ${items}
       ]
     },
 
+    // The GitHub repo link lives in the navbar star button (theme/components/GitHubStars.vue)
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/NpgsqlRest/NpgsqlRest' },
       {
         icon: {
           svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor"><path d="M7.655 14.916v-.001h-.002l-.006-.003-.018-.01a22.066 22.066 0 0 1-3.744-2.584C2.045 10.731 0 8.35 0 5.5 0 2.836 2.086 1 4.25 1 5.797 1 7.153 1.802 8 3.02 8.847 1.802 10.203 1 11.75 1 13.914 1 16 2.836 16 5.5c0 2.85-2.045 5.231-3.885 6.818a22.066 22.066 0 0 1-3.744 2.584l-.018.01-.006.003h-.002a.75.75 0 0 1-.69 0Z"/></svg>'
