@@ -13,6 +13,10 @@ description: "The July 2026 PostgreSQL REST API benchmark series: 16 frameworks 
 <span class="tag">Benchmark</span> · <span class="tag">Performance</span> · <span class="tag">Series Introduction</span> · <span class="tag">July 2026</span>
 </p>
 
+::: warning A newer benchmark round is available
+The [November 2026 benchmark series](/blog/benchmarks-2026-11/) supersedes this one: 31 services, nine test types including real tables, and a 48-core server where the database and the load generator no longer hold the services back. The same NpgsqlRest images answered about six times as many requests there, so no number on these pages should be compared with the new ones; [the new series explains why](/blog/benchmarks-2026-11/data#since-july).
+:::
+
 **20 services. 760 tests. 33 hours of serialized, isolated measurement. Zero failed requests.**
 
 This is the introduction to a series analyzing the July 2026 run of the [pg_function_load_tests](https://github.com/NpgsqlRest/pg_function_load_tests/tree/202607131327) benchmark — the most controlled round we have run to date. Every number in this series is reproducible from the [raw dataset](https://github.com/NpgsqlRest/pg_function_load_tests/blob/202607131327/src/_k6/results/202607131327/results.csv) committed alongside the code that produced it.
