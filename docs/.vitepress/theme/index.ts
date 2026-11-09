@@ -12,9 +12,19 @@ import CommentsOutlineLink from './components/CommentsOutlineLink.vue'
 import SponsorFooter from './components/SponsorFooter.vue'
 import HeroTerminal from './components/HeroTerminal.vue'
 import HomeNews from './components/HomeNews.vue'
+import PlumeAside from './components/PlumeAside.vue'
+import DiscordAside from './components/DiscordAside.vue'
+import DiscordNews from './components/DiscordNews.vue'
+import PlumeNewsCard from './components/PlumeNewsCard.vue'
 import SqlFileShowcase from './components/SqlFileShowcase.vue'
 import FunctionShowcase from './components/FunctionShowcase.vue'
 import SlideDeck from './components/SlideDeck.vue'
+import GitHubStars from './components/GitHubStars.vue'
+import BenchChart from './components/BenchChart.vue'
+import BenchFilter from './components/BenchFilter.vue'
+import BenchExplorer from './components/BenchExplorer.vue'
+import BenchCompare from './components/BenchCompare.vue'
+import BenchDuel from './components/BenchDuel.vue'
 
 export default {
   extends: DefaultTheme,
@@ -24,6 +34,11 @@ export default {
     app.component('SqlFileShowcase', SqlFileShowcase)
     app.component('FunctionShowcase', FunctionShowcase)
     app.component('SlideDeck', SlideDeck)
+    app.component('BenchChart', BenchChart)
+    app.component('BenchFilter', BenchFilter)
+    app.component('BenchExplorer', BenchExplorer)
+    app.component('BenchCompare', BenchCompare)
+    app.component('BenchDuel', BenchDuel)
   },
   Layout() {
     const { frontmatter, isDark } = useData()
@@ -49,13 +64,24 @@ export default {
     )
 
     return h(DefaultTheme.Layout, null, {
+      'nav-bar-content-after': () => h(GitHubStars),
       'home-hero-image': () => frontmatter.value.layout === 'home' ? h(HeroTerminal) : null,
       'home-features-before': () => frontmatter.value.layout === 'home' ? h(HomeNews) : null,
       'layout-bottom': () => frontmatter.value.layout === 'home' ? h(Chatbot) : null,
       'aside-outline-after': () => isBlogPage
-        ? [h(CommentsOutlineLink), h(BlogSidebar)]
-        : isDocPage ? h(CommentsOutlineLink) : null,
-      'doc-after': () => isDocPage ? [h(GiscusComments), h(SponsorFooter)] : null
+        ? [h(CommentsOutlineLink), h(DiscordAside), h(PlumeAside), h(BlogSidebar)]
+        : isDocPage ? [h(CommentsOutlineLink), h(DiscordAside), h(PlumeAside)] : null,
+      // Discord and PlumeSQL news at the end of the page: CSS hides them from
+      // 1280px, where the aside shows them instead, unless the page has no aside at all.
+      'doc-after': () => isDocPage
+        ? [
+            h('div', {
+              class: ['plume-doc-bottom', { 'plume-doc-bottom-always': frontmatter.value.aside === false }]
+            }, [h(DiscordNews), h(PlumeNewsCard)]),
+            h(GiscusComments),
+            h(SponsorFooter)
+          ]
+        : null
     })
   }
 }

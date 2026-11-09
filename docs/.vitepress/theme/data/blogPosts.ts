@@ -7,6 +7,7 @@ export interface BlogPost {
 }
 
 export const blogPosts: BlogPost[] = [
+  { title: 'Benchmark 2026-11 (Series)', path: '/blog/benchmarks-2026-11/' },
   { title: 'Benchmark 2026-07 (Series)', path: '/blog/benchmarks-2026-07/' },
   { title: 'NpgsqlRest 3.20.0: Dart, Hooks & Tool Schemas', path: '/blog/npgsqlrest-3.20-dart-client-react-query-tool-schemas' },
   { title: 'Tests Are SQL Files Too', path: '/blog/npgsqlrest-3.19-sql-test-runner-watch-mode' },

@@ -583,6 +583,11 @@ div[class*="language-mermaid"] .shiki {
   text-align: center;
 }
 
+/* A news item followed by another one: keep the pair close together */
+.home-news.home-news-stacked {
+  margin-bottom: 0.75rem;
+}
+
 .dark .home-news {
   background: var(--vp-c-bg-soft);
   border: 1px solid rgba(93, 217, 209, 0.15);
@@ -635,6 +640,179 @@ div[class*="language-mermaid"] .shiki {
     padding: 0.75rem 1rem;
     font-size: 0.88rem;
     text-align: left;
+  }
+}
+
+/* News item with an embedded video: player on the left, text on the right */
+.home-news.home-news-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1rem;
+  text-align: left;
+}
+
+.home-news-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0a0914;
+}
+
+.home-news-player iframe,
+.home-news-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.home-news-play {
+  padding: 0;
+  cursor: pointer;
+}
+
+.home-news-play img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.home-news-play:hover img {
+  transform: scale(1.03);
+}
+
+.home-news-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.45));
+  transition: transform 0.2s ease;
+}
+
+.home-news-play-icon svg {
+  display: block;
+}
+
+.home-news-play-icon rect {
+  fill: #0d7377;
+  opacity: 0.92;
+}
+
+.home-news-play-icon path {
+  fill: #fff;
+}
+
+.home-news-play:hover .home-news-play-icon {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.home-news-play:hover .home-news-play-icon rect {
+  fill: #14919b;
+  opacity: 1;
+}
+
+.home-news-play:focus-visible {
+  outline: 2px solid var(--vp-c-accent-1);
+  outline-offset: -2px;
+}
+
+.home-news-body p {
+  margin: 0 0 0.6rem;
+}
+
+.home-news-body p:last-child {
+  margin-bottom: 0;
+}
+
+.home-news-body .home-news-link {
+  margin-left: 0;
+}
+
+/* The card sits on the home page and at the end of doc pages, so it stacks
+   by its own width, not the viewport's */
+.plume-card {
+  container: plume-card / inline-size;
+}
+
+@container plume-card (max-width: 620px) {
+  .home-news.home-news-video {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.75rem;
+  }
+}
+
+/* End-of-page copy of the card on doc pages: only where the aside card
+   (PlumeAside, shown from 1280px) is not visible */
+.plume-doc-bottom {
+  margin-top: 3rem;
+}
+
+.plume-doc-bottom .home-news {
+  margin-bottom: 0;
+}
+
+/* Discord news above the PlumeSQL card: the same gap as on the home page */
+.plume-doc-bottom .home-news.discord-news {
+  margin-bottom: 0.75rem;
+}
+
+/* Discord's logo mark in its own color, beside a "Join us on Discord" link
+   (DiscordNews, DiscordAside) */
+.discord-icon {
+  flex: none;
+  fill: #5865f2;
+}
+
+/* The Discord news is one slim line: mark and name, a sentence, the link */
+.home-news.discord-news {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  column-gap: 0.6rem;
+  row-gap: 0.15rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.discord-news-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.discord-news-title:hover {
+  color: var(--vp-c-accent-1);
+}
+
+.discord-news-text {
+  color: var(--vp-c-text-2);
+}
+
+.home-news.discord-news .home-news-link {
+  margin-left: 0;
+}
+
+@media (max-width: 640px) {
+  .home-news.discord-news {
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 1280px) {
+  .plume-doc-bottom:not(.plume-doc-bottom-always) {
+    display: none;
   }
 }
 
@@ -880,4 +1058,110 @@ div[class*="language-mermaid"] .shiki {
   font-size: 0.85em;
   font-family: var(--vp-font-family-mono);
   color: var(--vp-c-text-3);
+}
+
+/* Navbar room for the GitHub stars button (components/GitHubStars.vue).
+   Between 768px and ~1050px VitePress' menu already fills the bar (it even
+   overflowed at 768-820px before the button existed), so the search box
+   collapses to an icon, as it does on phones, and the menu tightens up. */
+@media (min-width: 768px) and (max-width: 1049px) {
+  .VPNavBar .DocSearch-Button {
+    justify-content: center;
+    padding: 0;
+    width: 40px;
+  }
+
+  .VPNavBar .DocSearch-Button .DocSearch-Search-Icon {
+    top: 0;
+    margin-right: 0;
+  }
+
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Placeholder,
+  .VPNavBar .DocSearch-Button .DocSearch-Button-Keys {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 959px) {
+  .VPNavBar .content-body .VPNavBarSearch {
+    padding-left: 16px;
+  }
+
+  .VPNavBar .content-body .VPNavBarMenuLink,
+  .VPNavBar .content-body .VPNavBarMenu .VPFlyout .button {
+    padding: 0 8px;
+  }
+}
+
+/* Narrow phones: title + stars + search + hamburger share ~300px */
+@media (max-width: 399px) {
+  .VPNavBar .container .content-body {
+    column-gap: 4px;
+  }
+}
+
+@media (max-width: 359px) {
+  .VPNavBar .DocSearch-Button,
+  .VPNavBar .content-body .VPNavBarHamburger {
+    width: 44px;
+  }
+}
+
+/* Benchmark series (pageClass: bench-page): wide, dense data tables.
+   They scroll sideways inside their own box at every width, keep the service name in view, and use
+   a little more of the page than a text article does. */
+.bench-page .VPDoc.has-aside .content-container {
+  max-width: 780px;
+}
+.bench-page .table-wrapper {
+  overflow-x: auto;
+}
+.bench-page .vp-doc .table-wrapper th {
+  position: static;
+}
+.bench-page .vp-doc .table-wrapper table {
+  font-size: 13px;
+  width: auto;
+  min-width: 100%;
+}
+.bench-page .vp-doc th,
+.bench-page .vp-doc td {
+  padding: 6px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.bench-page .vp-doc th {
+  line-height: 1.3;
+  vertical-align: bottom;
+}
+.bench-page .vp-doc td:first-child {
+  white-space: nowrap;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: inherit;
+}
+.bench-page .vp-doc td[style*="text-align:right"],
+.bench-page .vp-doc td[style*="text-align: right"] {
+  white-space: nowrap;
+}
+.bench-page .vp-doc tr {
+  background-color: var(--vp-c-bg);
+}
+.bench-page .vp-doc tr:nth-child(2n) {
+  background-color: var(--vp-c-bg-soft);
+}
+.bench-page .vp-doc thead tr {
+  background-color: var(--vp-c-bg-soft);
+}
+
+/* The Highlight buttons of the benchmark series also mark rows in ordinary tables (BenchFilter.vue). */
+.bench-page .vp-doc table.bench-filtered tbody tr:not(.bench-hit) td {
+  opacity: 0.35;
+}
+.bench-page .vp-doc table.bench-filtered tbody tr.bench-hit {
+  background-color: var(--vp-c-brand-soft);
+}
+.bench-page .vp-doc table.bench-filtered tbody tr.bench-hit td:first-child {
+  font-weight: 600;
+  opacity: 1;
 }

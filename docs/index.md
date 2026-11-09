@@ -41,7 +41,7 @@ hero:
 features:
   - icon: ⚡
     title: Fast & native
-    details: AOT executables. 3,500+ req/s on 4 dedicated cores in reproducible benchmarks.
+    details: AOT executables. 15,000+ req/s on 4 dedicated cores in reproducible benchmarks, 2.7× PostgREST.
   - icon: 📝
     title: Declare in SQL
     details: Caching, auth, retries, rate limits — declared as SQL comments next to the query.
@@ -72,8 +72,8 @@ import { presentationSlides } from './.vitepress/theme/data/presentationSlides'
 
 <div class="hero-stats">
   <div class="stat">
-    <div class="stat-num">#2 of 20</div>
-    <div class="stat-label">services benchmarked,<br/>3,500+ req/s<sup><a href="/blog/benchmarks-2026-07/npgsqlrest" title="July 2026 benchmark, comprehensive serialization at 100 concurrent users">¹</a></sup></div>
+    <div class="stat-num">2.7×</div>
+    <div class="stat-label">the throughput of PostgREST,<br/>31 services benchmarked<sup><a href="/blog/benchmarks-2026-11/npgsqlrest#against-the-other-generated-apis" title="November 2026 benchmark: NpgsqlRest 4.1 (AOT, functions) against PostgREST 16.6, geometric mean over 44 tests">¹</a></sup></div>
   </div>
   <div class="stat">
     <div class="stat-num">0</div>
@@ -216,11 +216,11 @@ endpoint coverage: 2/2 (100%)
 </h2>
 
 <div class="blog-links blog-hero">
-  <a href="/blog/benchmarks-2026-07/" class="featured">
+  <a href="/blog/benchmarks-2026-11/" class="featured">
     <img class="badge" src="https://img.shields.io/badge/New-brightgreen" alt="New">
     <img class="badge" src="https://img.shields.io/badge/Featured-gold" alt="Featured">
-    <strong>PostgreSQL REST API Benchmark, July 2026 — 20 Services, 760 Tests</strong>
-    <span>The most controlled round to date: NpgsqlRest vs PostgREST, Go, Rust, FastAPI, Spring Boot, Bun, Deno, and more under equalized conditions — per-framework analysis, the routine-vs-SQL-files verdict, and the full raw dataset.</span>
+    <strong>PostgreSQL REST API Benchmark, November 2026 — 31 Services, 1,364 Tests</strong>
+    <span>Go, Rust, .NET 10 and 11, Java, Node.js, Bun, Deno, Python, PHP, PostgREST, Hasura, PostGraphile and NpgsqlRest 4.1 on a 48-core server: throughput, latency, memory, CPU per request, startup time and lines of code, with a chart for every test and every platform. All code and data public.</span>
   </a>
 </div>
 

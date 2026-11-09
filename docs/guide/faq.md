@@ -46,7 +46,7 @@ PostgreSQL 13 and newer. Discovery uses standard `pg_catalog` views that are sta
 
 ### What .NET version is required?
 
-None, for most users — the standalone executable and the Docker image are fully self-contained (AOT-compiled). The NuGet library targets .NET 10.
+None, for most users — the standalone executable and the Docker image are fully self-contained (AOT-compiled). The NuGet library and its plugins target .NET 10 (LTS) and .NET 11.
 
 ### Is it safe from SQL injection?
 
@@ -62,7 +62,7 @@ Yes — the standalone executable is a wrapper around the `NpgsqlRest` NuGet mid
 
 ### Can NpgsqlRest also serve my frontend (static files, SPA)?
 
-Yes — enable the `StaticFiles` section (root defaults to `wwwroot`) and it serves your SPA or static site from the same host as the API. `AuthorizePaths` puts paths behind login (with `UnauthorizedRedirectPath` for the redirect), and `ParseContentOptions` can template user claims and allow-listed environment variables into HTML at serve time — per-environment SPA config without a build step. See [Static Files](/config/static-files).
+Yes — enable the `StaticFiles` section (root defaults to `wwwroot`) and it serves your SPA or static site from the same host as the API. For an app with client-side routing, set `FallbackFilePath` to `index.html` (since 4.2.0), so that a reload of `/sites/42` is answered with the app and not with a 404. `AuthorizePaths` puts paths behind login (with `UnauthorizedRedirectPath` for the redirect), and `ParseContentOptions` can template user claims and allow-listed environment variables into HTML at serve time — per-environment SPA config without a build step. See [Static Files](/config/static-files).
 
 ---
 
@@ -362,7 +362,7 @@ Two, with one flag. `npgsqlrest ... --test --watch` re-runs **tests** on changes
 
 ### How fast is it?
 
-Independent-methodology benchmarks measure thousands of requests per second on a single host — see the [July 2026 benchmark series](/blog/benchmarks-2026-07/) for detailed comparisons against PostgREST, Go, Rust, Spring Boot, FastAPI, and others under equalized conditions, including the methodology, per-framework analysis, and the full dataset. The executables are AOT-compiled native binaries; there is no JIT warmup and no reflection at runtime.
+In the [November 2026 benchmark](/blog/benchmarks-2026-11/), NpgsqlRest 4.1 answered from about 8,000 requests per second (100 KB responses) to over 50,000 (small requests) on 4 CPU cores, was in the leading group behind Go among 31 services, level with hand-written .NET, and did about 2.7 times the throughput of PostgREST (about 4 times that of Hasura and PostGraphile). The series compares it with Go, Rust, .NET, Spring Boot, Node.js, Bun, Deno, FastAPI, PostgREST, Hasura and PostGraphile on the same PostgreSQL functions, with the method, the code of every service and the full dataset. The default executables are AOT-compiled native binaries; there is no JIT warmup and no reflection at runtime.
 
 ### How do I enable caching?
 
@@ -382,11 +382,11 @@ Define policies in [Rate Limiter config](/config/rate-limiter) and apply them pe
 
 ### Should I use the AOT or the JIT Docker image?
 
-The default AOT image (~60 MB compressed) starts instantly — best for development, CLI use, and scale-to-zero deployments. The JIT variant (`vbilopav/npgsqlrest:latest-jit`) is 50–100% faster under sustained high concurrency, at the cost of slower cold start and a ~110 MB compressed image — recommended for sustained high-throughput production workloads. See [Installation — JIT Image](/guide/installation#jit-image).
+The default AOT image (~60 MB compressed) starts instantly — best for development, CLI use, and scale-to-zero deployments. The JIT variant (`vbilopav/npgsqlrest:latest-jit`) has about 5% more throughput on average and 10–20% more on small requests ([measured](/blog/benchmarks-2026-11/npgsqlrest#aot-or-jit)), at the cost of a slower start (about 1.2 s to the first answer against 0.3 s), more memory and a ~110 MB compressed image — worth it for a service that is always busy. See [Installation — JIT Image](/guide/installation#jit-image).
 
 ### How do I stream very large result sets?
 
-Responses are flushed every 25 rows by default. [`@buffer_rows 0`](/annotations/buffer-rows) writes each row as it arrives (constant memory, immediate first byte); higher values trade memory for throughput.
+By default, rows are sent to the client once at least 16 KB is collected (checked every 25 rows), so small responses go out in one piece and large ones are streamed in pieces. [`@buffer_rows 0`](/annotations/buffer-rows) writes each row as it arrives (constant memory, immediate first byte); `@buffer_rows 1` buffers the whole response.
 
 ---
 
