@@ -1,0 +1,148 @@
+/* A color theme picked from the menu in the header (public/themes/theme.js).
+   Only the first block is about the site's own look: the menu's colors there.
+   The rest applies while a theme is on, when <html> has the class `themed` and
+   the theme's colors as --t- variables. The :not(#_) is there to win over the
+   rules it stands for, scoped ones too, without !important. */
+
+:root {
+  --t-sans: var(--vp-font-family-base);
+  --t-bg: #ffffff;
+  --t-panel: #ffffff;
+  --t-border: rgba(13, 115, 119, 0.3);
+  --t-text: var(--vp-c-text-1);
+  --t-soft: var(--vp-c-text-2);
+  --t-accent: #0d7377;
+  --t-fill: #d97706;
+}
+.dark {
+  --t-bg: #11111b;
+  --t-panel: #181825;
+  --t-border: rgba(93, 217, 209, 0.3);
+  --t-accent: #5dd9d1;
+  --t-fill: #f59e0b;
+}
+
+/* The menu, in place of VitePress's switch */
+.VPNavBarAppearance, .VPNavScreenAppearance, .VPNavBarExtra .group:has(.appearance) { display: none !important; }
+theme-menu { flex: none; min-width: 44px; height: 32px; margin-left: 14px; }
+@media (max-width: 767px) { theme-menu { order: -1; margin: 0 6px 0 0; } }
+@media (max-width: 480px) { theme-menu ~ .gh-stars { display: none !important; } }
+
+html.themed:not(#_) {
+  --middle: color-mix(in srgb, var(--t-panel) 50%, var(--t-bg));
+  --edge: color-mix(in srgb, var(--t-accent) 22%, var(--t-border));
+  --tint-more: color-mix(in srgb, var(--t-accent) 18%, transparent);
+
+  --vp-font-family-base: var(--t-sans);
+  --vp-c-bg: var(--t-bg);
+  --vp-c-bg-soft: var(--t-panel);
+  --vp-c-bg-alt: var(--middle);
+  --vp-c-bg-elv: var(--t-panel);
+  --vp-sidebar-bg-color: var(--middle);
+  --vp-local-search-bg: var(--t-panel);
+  --vp-local-search-result-bg: var(--t-panel);
+  --vp-c-text-1: var(--t-text);
+  --vp-c-text-2: var(--t-soft);
+  --vp-c-text-3: var(--t-comment);
+  --vp-c-divider: var(--t-border);
+  --vp-c-gutter: var(--t-border);
+  --vp-c-border: var(--t-border);
+  --vp-c-default-soft: color-mix(in srgb, var(--t-text) 9%, transparent);
+  --vp-c-default-1: color-mix(in srgb, var(--t-text) 30%, var(--t-bg));
+  --vp-c-default-2: color-mix(in srgb, var(--t-text) 24%, var(--t-bg));
+  --vp-c-default-3: color-mix(in srgb, var(--t-text) 18%, var(--t-bg));
+  --vp-c-brand-1: var(--t-accent);
+  --vp-c-brand-2: color-mix(in srgb, var(--t-accent) 80%, var(--t-text));
+  --vp-c-brand-3: var(--t-fill);
+  --vp-c-brand-soft: color-mix(in srgb, var(--t-fill) 16%, transparent);
+  --vp-c-accent-1: var(--t-warm);
+  --vp-c-accent-2: var(--t-warm);
+  --vp-c-accent-3: var(--t-warm);
+  --vp-c-accent-soft: color-mix(in srgb, var(--t-warm) 16%, transparent);
+  --vp-code-block-bg: var(--t-panel);
+  --vp-code-color: var(--t-accent);
+  --vp-button-brand-bg: var(--t-fill);
+  --vp-button-brand-border: var(--t-fill);
+  --vp-button-brand-text: var(--t-on-fill);
+  --vp-button-brand-hover-bg: color-mix(in srgb, var(--t-fill) 85%, var(--t-text));
+  --vp-button-brand-hover-border: var(--vp-button-brand-hover-bg);
+  --vp-button-brand-hover-text: var(--t-on-fill);
+  --vp-button-brand-active-bg: color-mix(in srgb, var(--t-fill) 85%, var(--t-bg));
+  --vp-button-brand-active-border: var(--vp-button-brand-active-bg);
+  --vp-button-brand-active-text: var(--t-on-fill);
+  --logo-elephant-color: var(--t-accent);
+  --logo-network-color: color-mix(in srgb, var(--t-accent) 70%, var(--t-text));
+  --logo-network-nodes: var(--t-fill);
+}
+
+/* Code. Shiki writes its colors on every word, and there are twelve of them. */
+html.themed:not(#_) .vp-code span[style*="--shiki-dark:"] { color: var(--t-text); }
+html.themed:not(#_) .vp-code span[style*="--shiki-dark:#9399B2"] { color: var(--t-comment); }
+html.themed:not(#_) .vp-code span:is([style*="--shiki-dark:#CBA6F7"], [style*="--shiki-dark:#94E2D5"], [style*="--shiki-dark:#89DCEB"], [style*="--shiki-dark:#F38BA8"]) { color: var(--t-keyword); }
+html.themed:not(#_) .vp-code span:is([style*="--shiki-dark:#A6E3A1"], [style*="--shiki-dark:#F5C2E7"]) { color: var(--t-string); }
+html.themed:not(#_) .vp-code span[style*="--shiki-dark:#89B4FA"] { color: var(--t-func); }
+html.themed:not(#_) .vp-code span[style*="--shiki-dark:#FAB387"] { color: var(--t-number); }
+html.themed:not(#_) .vp-code span[style*="--shiki-dark:#F9E2AF"] { color: var(--t-warm); }
+
+/* A theme's own font for code, where it has one */
+html.themed:not(#_)[style*="--t-mono"] { --vp-font-family-mono: var(--t-mono); }
+html.themed:not(#_)[style*="--t-mono"] .hero-terminal .terminal-body,
+html.themed:not(#_)[style*="--t-mono"] .code-terminal .terminal-body { font-family: var(--t-mono); }
+/* and for the text, where it has one: without it, the site's own */
+html.themed:not(#_):not([style*="--t-sans"]) { --vp-font-family-base: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, "Ubuntu", "Droid Sans", sans-serif; }
+
+/* Boxes with an edge */
+html.themed:not(#_) :is(.VPFeature, .home-news, .hero-stats, .vp-doc div[class*="language-"], .blog-links.blog-hero a.featured) { border-color: var(--edge); }
+html.themed:not(#_) :is(.VPFeature, .home-news) { background-color: var(--middle); }
+html.themed:not(#_) .VPFeature:hover { border-color: var(--t-accent); }
+html.themed:not(#_) .DocSearch-Button { background-color: var(--t-panel); border-color: var(--t-accent); }
+html.themed:not(#_) .blog-links a { background: var(--t-panel); border-color: var(--edge); }
+html.themed:not(#_) :is(.blog-links a:hover, .blog-links a.featured) { background: var(--t-panel); border-color: var(--t-accent); }
+html.themed:not(#_) .blog-links a .badge { background: var(--t-fill); color: var(--t-on-fill); }
+html.themed:not(#_) :is(.home-news-badge, .plume-aside-badge) { background: var(--t-fill); color: var(--t-on-fill); }
+html.themed:not(#_) .hero-stats .stat-num { background-image: linear-gradient(135deg, var(--t-accent), var(--t-accent)); }
+html.themed:not(#_) :is(.home-news-play-icon, .plume-aside-play) rect { fill: var(--t-fill); }
+html.themed:not(#_) :is(.home-news-play-icon, .plume-aside-play) path { fill: var(--t-on-fill); }
+html.themed:not(#_) .VPHome::before {
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 20%, color-mix(in srgb, var(--t-fill) 8%, transparent) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 10%, color-mix(in srgb, var(--t-warm) 4%, transparent) 0%, transparent 60%);
+}
+
+/* The terminals: dark on every page of the usual look, the theme's here */
+html.themed:not(#_) :is(.hero-terminal, .code-terminal) { background: var(--t-panel); border-color: var(--edge); box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.35), 0 0 40px -10px var(--tint-more); }
+html.themed:not(#_) .terminal-chrome { background: var(--middle); border-bottom-color: var(--t-border); }
+html.themed:not(#_) .terminal-title { color: var(--t-soft); }
+html.themed:not(#_) :is(.terminal-body, .terminal-body .cmd) { color: var(--t-text); }
+html.themed:not(#_) .terminal-body :is(.prompt, .cursor, .response.punct) { color: var(--t-accent); }
+html.themed:not(#_) .terminal-body .response.comment { color: var(--t-comment); }
+html.themed:not(#_) .terminal-body .response.sql { color: var(--t-string); }
+html.themed:not(#_) .terminal-body .response.json { color: var(--t-number); }
+html.themed:not(#_) .terminal-body .response.ts { color: var(--t-text); }
+html.themed:not(#_) .terminal-body .response.ts-keyword { color: var(--t-keyword); }
+html.themed:not(#_) .terminal-chrome button { color: var(--t-soft); background: transparent; border-color: var(--t-border); }
+html.themed:not(#_) .terminal-chrome button:hover { color: var(--t-accent); border-color: var(--t-accent); }
+
+/* The benchmarks: a language keeps its color in every theme, all else is the theme's */
+html.themed:not(#_) :is(.bench-compare, .bench-duel, .bench-filter) button.on { background: var(--t-fill); border-color: var(--t-fill); color: var(--t-on-fill); }
+
+/* Text is only sure to be readable on a theme's own background and panel, so
+   these stand on them, with their color in the edge. */
+html.themed:not(#_) {
+  --vp-code-bg: var(--t-panel);
+  --vp-button-alt-bg: var(--t-panel);
+  --vp-button-alt-border: var(--t-border);
+  --vp-button-alt-text: var(--t-text);
+  --vp-button-alt-hover-bg: var(--t-panel);
+  --vp-button-alt-hover-border: var(--t-accent);
+  --vp-button-alt-hover-text: var(--t-text);
+  --vp-button-alt-active-bg: var(--t-bg);
+  --vp-button-alt-active-border: var(--t-accent);
+  --vp-button-alt-active-text: var(--t-text);
+}
+html.themed:not(#_) .custom-block { --mark: var(--t-border); background-color: var(--t-panel); border-color: var(--mark); color: var(--t-text); }
+html.themed:not(#_) .custom-block:is(.tip, .important) { --mark: var(--t-accent); }
+html.themed:not(#_) .custom-block.warning { --mark: var(--t-warm); }
+html.themed:not(#_) .custom-block:is(.danger, .caution) { --mark: #e5484d; }
+html.themed:not(#_) .custom-block :is(a, code) { color: var(--t-accent); }
+html.themed:not(#_) .custom-block code { background-color: var(--t-bg); }

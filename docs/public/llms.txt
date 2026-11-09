@@ -65,7 +65,8 @@ Key ideas for navigating this documentation:
 
 ## Optional
 
-- [PostgreSQL REST API Benchmark, July 2026](https://npgsqlrest.github.io/blog/benchmarks-2026-07/): 20 services under equalized conditions — per-framework analysis, the routine-vs-SQL-files verdict, and the raw dataset
+- [PostgreSQL REST API Benchmark, November 2026](https://npgsqlrest.github.io/blog/benchmarks-2026-11/): 31 services (Go, Rust, .NET 10 and 11, Java, Node.js, Bun, Deno, Python, PHP, PostgREST, Hasura, PostGraphile, NpgsqlRest 4.1) in 44 tests on a 48-core server — throughput, latency, memory, CPU per request, startup time, lines of code, with the code of every service and the full dataset. NpgsqlRest 4.1 is in the leading group behind Go, level with hand-written .NET, about 2.7 times PostgREST
+- [PostgreSQL REST API Benchmark, July 2026](https://npgsqlrest.github.io/blog/benchmarks-2026-07/) (superseded by November 2026): 20 services under equalized conditions — per-framework analysis, the routine-vs-SQL-files verdict, and the raw dataset
 - [PostgreSQL REST API Benchmark 2026](https://npgsqlrest.github.io/blog/postgresql-rest-api-benchmark-2026): NpgsqlRest vs 13 other frameworks on identical PostgreSQL functions
 - [NpgsqlRest vs PostgREST vs Supabase](https://npgsqlrest.github.io/blog/npgsqlrest-vs-postgrest-supabase-comparison): Feature-by-feature comparison of three PostgreSQL REST platforms
 - [NpgsqlRest 3.13.0: Production Patterns](https://npgsqlrest.github.io/blog/npgsqlrest-3.13-production-patterns): Cache profiles, auth schemes, per-user rate limits, pgBouncer compatibility

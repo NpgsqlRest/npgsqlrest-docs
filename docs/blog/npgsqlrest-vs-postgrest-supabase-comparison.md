@@ -46,12 +46,12 @@ Three tools can expose a PostgreSQL database as a REST API without a hand-writte
 | **What It Is** | Complete platform in a single binary | Standalone executable/Docker | Backend-as-a-Service platform |
 | **Core Focus** | SQL files + functions as REST endpoints | Table/View-centric REST API | Complete backend platform |
 | **Best For** | SQL-first APIs, self-hosted full-stack | Flexible client-side queries | Managed hosting with dashboard |
-| **Performance** | 3,524 req/s (100 VU)¹ | 1,322 req/s (100 VU)¹ | Uses PostgREST internally |
+| **Performance** | 21,134 req/s (100 users)¹ | 4,294 req/s (100 users)¹ | Uses PostgREST internally |
 | **Deployment** | Single binary (~35MB), any cloud | Single binary (~20MB) | Managed cloud or complex self-host |
 | **Self-Hosting** | Simple (single binary) | Simple | Complex (7+ services) |
 | **Learning Curve** | Low (SQL comments) | Medium (RLS policies) | Medium (platform concepts) |
 
-¹ Benchmarked on a single PostgreSQL function returning a simple result set. See the [July 2026 benchmark series](/blog/benchmarks-2026-07/) for methodology and full results. Performance will vary with query complexity and workload type.
+¹ One PostgreSQL function returning one row of 23 typed columns, 100 concurrent users, 4 CPU cores for the service: NpgsqlRest 4.1 (AOT, functions) and PostgREST 16.6 in the [November 2026 benchmark](/blog/benchmarks-2026-11/). Over all 44 tests of that round NpgsqlRest answered 2.7 times as many requests. Performance varies with the query and the workload.
 
 ## Architecture Comparison
 
@@ -123,36 +123,47 @@ Supabase is a **platform** composed of multiple services. PostgREST handles REST
 
 ## Performance Benchmarks
 
-Benchmark results from the [PostgreSQL REST API Benchmark, July 2026](/blog/benchmarks-2026-07/) — 20 services tested under equalized conditions: identical PostgreSQL functions, equal CPU and connection-pool budgets, dedicated cores, per-test warmup. (Numbers from earlier rounds are not comparable; the methodology changed substantially.)
+Results from the [PostgreSQL REST API Benchmark, November 2026](/blog/benchmarks-2026-11/): 31 services on a 48-core server, each calling the same PostgreSQL functions, with PostgreSQL, the load generator and the service under test on separate CPU cores (4 for the service). NpgsqlRest 4.1 and PostgREST 16.6 were both in it. Supabase's API layer is PostgREST. (Numbers from earlier rounds are not comparable; the machine and the method changed.)
 
-### Requests Per Second (100 Concurrent Users, 1 Record)
+### Requests Per Second (100 Concurrent Users, 1 Row)
 
-| Framework | Requests/sec | Avg Latency | Field rank |
-|-----------|-------------|---------|:---:|
-| **NpgsqlRest SQL Files AOT** | **3,524** | **26.1ms** | **#2 of 20** |
-| NpgsqlRest SQL Files JIT | 3,467 | 26.6ms | #3 |
-| Go (net/http) | 2,948 | 31.3ms | #6 |
-| NpgsqlRest Routine JIT | 2,617 | 35.3ms | #10 |
-| Swoole PHP | 2,431 | 38.0ms | #14 |
-| PostgREST | 1,322 | 69.9ms | #20 |
+A function that returns one row with 23 columns of different PostgreSQL types, with 16 typed parameters.
+
+| Service | Requests/sec | Avg latency | Rank of 31 |
+|---------|-------------:|------------:|:---:|
+| **NpgsqlRest 4.1, SQL files, JIT** | **27,208** | **3.2 ms** | **#3** |
+| NpgsqlRest 4.1, SQL files, AOT | 25,913 | 3.4 ms | #4 |
+| NpgsqlRest 4.1, functions, JIT | 21,263 | 4.2 ms | #11 |
+| NpgsqlRest 4.1, functions, AOT | 21,134 | 4.2 ms | #13 |
+| Go (net/http) | 20,633 | 4.4 ms | #14 |
+| Swoole PHP | 18,582 | 4.9 ms | #19 |
+| PostgREST 16.6 | 4,294 | 21.3 ms | #28 |
+
+### NpgsqlRest Against PostgREST, by Kind of Request
+
+NpgsqlRest 4.1 (AOT build, PostgreSQL functions, the setup closest to how PostgREST exposes functions) against PostgREST 16.6, in requests per second. Both have a pool of 100 database connections and 4 CPU cores.
+
+| Kind of request | NpgsqlRest is |
+|-----------------|--------------:|
+| Rows with 23 typed columns | 2.0× |
+| Minimal request | 7.0× |
+| POST with a JSON body | 2.3× |
+| Nested JSON | 1.9× |
+| Large payload (100 to 500 KB) | 1.5× |
+| 20 query parameters | 9.2× |
+| One row by primary key | 6.7× |
+| A page of a list | 5.4× |
+| An insert returning the row | 5.4× |
+| **All 44 tests** | **2.7×** |
 
 **Key findings:**
 
-- **NpgsqlRest (SQL file source) is 2.7x faster than PostgREST** at 100 concurrent users — at comparable memory (62 MB vs 57 MB average)
-- Even the routine source — the model closest to PostgREST's function-call approach — is **2x faster**
-- The gap concentrates in routing, parameter parsing, and small-response throughput; on payload-heavy scenarios (nested JSON, POST echo) the two are at **parity** — both delegate JSON construction to PostgreSQL
-- Full head-to-head across all six scenarios: [NpgsqlRest deep dive](/blog/benchmarks-2026-07/npgsqlrest#the-other-zero-code-platform-postgrest-head-to-head)
-
-### Larger Payloads (500 Records, 100 VU)
-
-| Framework | Requests/sec |
-|-----------|-------------|
-| Swoole PHP | 45 |
-| Go (net/http) | 39 |
-| **NpgsqlRest** | **35** |
-| PostgREST | 35 |
-
-With larger payloads, database I/O dominates and the field converges — NpgsqlRest and PostgREST are at parity here, as expected for two systems that both ship PostgreSQL's own JSON to the wire.
+- **NpgsqlRest answers 2.7 times as many requests as PostgREST** on average over 44 tests, and its slowest responses (p99) take 43% less time.
+- **The gap is largest where the service does the work**: parsing parameters, small requests, lookups and inserts (5 to 9 times). It is smallest for row-heavy and large responses (1.5 to 2 times), where producing the data in PostgreSQL is most of the cost.
+- **With 500 rows per response the two look equal** (about 470 requests per second each), but that is the load generator's limit in this benchmark, not theirs: every service near the top is at the same number there.
+- **PostgREST is the smaller of the two at rest.** It idles on 7 MB against 23 MB and its image is 20 MB against 59 MB. Under load they use about the same memory (142 MB and 133 MB at most).
+- **A correction.** In the first run of this benchmark PostgREST had only 10 database connections, by a mistake in the benchmark's setup, and looked much slower than it is. It was run again with 100; these are those results. [What happened](/blog/benchmarks-2026-11/data#two-services-were-corrected-and-run-again).
+- Full comparison, with Hasura and PostGraphile: [NpgsqlRest in the November 2026 benchmark](/blog/benchmarks-2026-11/npgsqlrest#against-the-other-generated-apis). The code of both services: [the scorecard page](/blog/benchmarks-2026-11/services#the-code-that-ran).
 
 ### PostgreSQL Type Handling
 
@@ -866,7 +877,7 @@ Supabase self-hosting requires **Docker Compose with 7+ containers**: PostgreSQL
 
 - **You want SQL files as endpoints** — write a `.sql` file, get a REST endpoint. No `CREATE FUNCTION` needed
 - **You want a self-hosted platform** — API, static files, auth, and code generation in one binary
-- **Performance is critical** — 2.7x faster than PostgREST under load
+- **Performance is critical** — about 2.7× the throughput of PostgREST under load
 - **You want server-side API design** — SQL files for simple queries, functions for complex logic
 - **You need enterprise features** — caching (memory/Redis/hybrid), rate limiting, retry logic, multi-host failover
 - **You need conditional caching** — different TTLs for historical vs live data, declarative skip-on-condition
@@ -925,7 +936,7 @@ Supabase self-hosting requires **Docker Compose with 7+ containers**: PostgreSQL
 | Criteria | Winner |
 |----------|--------|
 | **SQL File Endpoints** | NpgsqlRest (only native support) |
-| **Raw Performance** | NpgsqlRest (2.7x faster) |
+| **Raw Performance** | NpgsqlRest (about 2.7× the throughput) |
 | **Self-Hosted Platform** | NpgsqlRest (single binary) |
 | **Table/View Query Flexibility** | PostgREST / Supabase |
 | **Function-Based APIs** | NpgsqlRest |

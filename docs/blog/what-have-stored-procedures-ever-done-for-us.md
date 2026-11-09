@@ -161,7 +161,7 @@ And if you'd rather just start: your SQL is already the API, you just haven't po
 <BlogNav
   :get-started="[
     { text: 'Quick Start Guide', href: '/guide/quick-start' },
-    { text: 'Benchmark Results (July 2026)', href: '/blog/benchmarks-2026-07/' },
+    { text: 'Benchmark Results (November 2026)', href: '/blog/benchmarks-2026-11/' },
     { text: 'Security Guide', href: '/guide/security' },
     { text: 'Function Annotations', href: '/annotations/' }
   ]"

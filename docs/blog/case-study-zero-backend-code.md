@@ -222,7 +222,7 @@ If you've been wondering whether a database-first architecture scales past CRUD 
     { text: 'TypeScript Code Generation Walkthrough', href: '/blog/typescript-codegen-walkthrough' },
     { text: 'Implementing WebAuthn Passkeys with Pure SQL', href: '/blog/passkey-sql-auth' },
     { text: 'The Power of Simplicity', href: '/blog/the-power-of-simplicity' },
-    { text: 'PostgreSQL REST API Benchmark, July 2026', href: '/blog/benchmarks-2026-07/' },
+    { text: 'PostgreSQL REST API Benchmark, November 2026', href: '/blog/benchmarks-2026-11/' },
     { text: 'Quick Start Guide', href: '/guide/quick-start' }
   ]"
 />

@@ -35,8 +35,8 @@ head:
 <span class="tag">Benchmark</span> · <span class="tag">Performance</span> · <span class="tag">January 2026</span>
 </p>
 
-::: warning A newer benchmark round is available
-The [July 2026 benchmark series](/blog/benchmarks-2026-07/) supersedes this post: 20 services (including Express, Axum, Deno, and NpgsqlRest's SQL file source), a substantial fairness overhaul (equalized workers, connection pools, CPU pinning, real warmup), and a full per-framework analysis with the raw dataset. Because of the methodology changes, the numbers below are **not comparable** to the new round — this post remains as a historical record.
+::: warning Newer benchmark rounds are available
+This post is superseded twice. The latest is the [November 2026 benchmark series](/blog/benchmarks-2026-11/): 31 services (Go, Rust, .NET 10 and 11, Java, Node.js, Bun, Deno, Python, PHP, PostgREST, Hasura, PostGraphile and NpgsqlRest 4.1), nine test types including real tables, on a 48-core server with the database, the load generator and the service on separate cores. Before it, the [July 2026 series](/blog/benchmarks-2026-07/) fixed this round's fairness problems. The numbers below are not comparable with either.
 :::
 
 ---

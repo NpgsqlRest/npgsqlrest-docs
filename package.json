@@ -7,6 +7,7 @@
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs",
+    "themes:sync": "node tools/sync_themes.mjs",
     "publish": "npm run build && git add . && git commit --amend --no-edit && git push origin main --force && cd build/npgsqlrest.github.io && git add . && git commit --amend --no-edit && git push origin main --force",
     "push": "git add . && git commit --amend --no-edit && git push origin main --force"
   },

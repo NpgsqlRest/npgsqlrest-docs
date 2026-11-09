@@ -143,7 +143,8 @@ In widget or unit tests, assign a `MockClient` from `package:http/testing.dart` 
 | PostgreSQL | Dart |
 |---|---|
 | smallint, integer, bigint | `int` |
-| real, double precision, numeric, money | `double` |
+| real, double precision, numeric | `double` |
+| money | `String` (PostgreSQL writes it as text, like `$1,234.50`; since 4.1.1) |
 | boolean | `bool` |
 | json, jsonb | `dynamic` (configurable via `DefaultJsonType`) |
 | date, timestamp, timestamptz | `DateTime` (configurable via `UseDateTimeType`) |
@@ -214,7 +215,8 @@ Add optional named parameters `Uri Function(Uri uri)? parseUrl` and `http.Reques
 
 ## Known limits
 
-- `numeric`/`money` map to `double` — arbitrary precision beyond IEEE 754 is lost. Dart `int` on Flutter Web is limited to 2^53.
+- `numeric` maps to `double` — arbitrary precision beyond IEEE 754 is lost. Dart `int` on Flutter Web is limited to 2^53.
+- `money` maps to `String`: a response holds it as PostgreSQL writes it, in the format of the database's `lc_monetary` setting (`$1,234.50`). Return `price::numeric` from the routine to get a number.
 - Multi-dimensional arrays are typed as one-dimensional `List<T>` (PostgreSQL does not expose array dimensionality — same limitation as the TypeScript client).
 
 ## Related

@@ -32,6 +32,8 @@ Static file serving configuration with authorization and content parsing support
     "AuthorizePaths": [],
     "UnauthorizedRedirectPath": "/",
     "UnauthorizedReturnToQueryParameter": "return_to",
+    "FallbackFilePath": null,
+    "PathHeaders": [],
     "ParseContentOptions": {
       "Enabled": false,
       "AvailableClaims": [],
@@ -59,6 +61,8 @@ Static file serving configuration with authorization and content parsing support
 | `AuthorizePaths` | array | `[]` | File patterns requiring authorization. |
 | `UnauthorizedRedirectPath` | string | `"/"` | Redirect path for unauthorized requests. |
 | `UnauthorizedReturnToQueryParameter` | string | `"return_to"` | Query parameter name for return URL after authentication. |
+| `FallbackFilePath` | string | `null` | File answered for a GET or HEAD request that matches no file and no endpoint, for single-page apps. See [Single-Page Apps](#single-page-apps). Since 4.2.0. |
+| `PathHeaders` | array | `[]` | Response headers by path, typically `Cache-Control`. See [Response Headers by Path](#response-headers-by-path). Since 4.2.0. |
 | `ParseContentOptions` | object | *(see below)* | Content parsing configuration. |
 
 ## Authorization
@@ -90,6 +94,77 @@ File paths are relative to `RootPath` and pattern matching is case-insensitive:
 | `/admin/*` | All files in the admin directory |
 | `/user/profile.html` | Specific file |
 | `*.js` | All JavaScript files |
+
+## Single-Page Apps
+
+::: tip New in 4.2.0
+:::
+
+A single-page app with client-side routing has addresses that exist only in the browser (`/sites/42`). A reload or a shared link asks the server for that address, and there is no such file. `FallbackFilePath` names the file to answer with:
+
+```json
+{
+  "StaticFiles": {
+    "Enabled": true,
+    "RootPath": "wwwroot",
+    "FallbackFilePath": "index.html"
+  }
+}
+```
+
+| Request | Answer |
+|---------|--------|
+| `GET /`, `GET /assets/app-123.js`, `GET /api/...` | as before |
+| `GET /sites/42` (an address of the app) | `200`, the fallback file |
+| `GET /assets/missing.js` (a file that is not there) | `404` |
+| `GET /api/no-such-endpoint` | `404` |
+
+The fallback file is answered when all of these hold:
+
+- The request is a `GET` or a `HEAD`.
+- No file matches the path.
+- Nothing else in the application takes the request: no endpoint matches the path, and no other part of the pipeline answers it. An endpoint that answers `404` itself keeps its answer.
+- The last segment of the path has no file extension, so a missing script or image stays `404` and is not answered with HTML.
+- The path is not under the prefix of the API (`NpgsqlRest.UrlPathPrefix`, `/api` by default): a call of an endpoint that does not exist stays `404`.
+
+It is served as the file itself would be: `AuthorizePaths` and `ParseContentOptions` patterns are matched against the fallback file. A fallback file that requires authorization redirects an anonymous user to `UnauthorizedRedirectPath`, with the requested address in the return parameter.
+
+Things to know:
+
+- The app cannot have addresses of its own under the prefix of the API (`/api/...`): those are answered with `404`.
+- An address of the app whose last segment contains a dot (`/users/john.smith`) is taken for a file and answered with `404`.
+- If the file does not exist, a warning is logged at startup and such requests stay `404`.
+
+## Response Headers by Path
+
+::: tip New in 4.2.0
+:::
+
+`PathHeaders` sets response headers for static files by path. Its typical use is `Cache-Control`: the build of a frontend names its files with a hash of their content, so the browser can keep them for good, and the page that refers to them should be checked on every load.
+
+```json
+{
+  "StaticFiles": {
+    "Enabled": true,
+    "RootPath": "wwwroot",
+    "FallbackFilePath": "index.html",
+    "PathHeaders": [
+      { "Paths": ["/assets/**"], "Headers": ["Cache-Control: public, max-age=31536000, immutable"] },
+      { "Paths": ["*.html"], "Headers": ["Cache-Control: no-cache"] }
+    ]
+  }
+}
+```
+
+- Each rule has the path patterns it applies to (`Paths`, the same [patterns](#path-patterns) as `AuthorizePaths`) and the headers it sets (`Headers`, each written as `Name: value`).
+- Patterns are matched against the path of the file that is served. For a request answered with the fallback file, that is the fallback file.
+- Every rule that matches sets its headers, in the order of the rules. A later rule replaces a header that an earlier rule has set.
+- Parsed files get the headers of `ParseContentOptions.Headers` after these, so those win for parsed files.
+- A rule without `Paths`, or a header without a name or a value, is left out with a warning at startup.
+
+## Range Requests and Content Length
+
+Since 4.2.0, files that are served as they are (not parsed) have a `Content-Length` and answer requests for a part of the file (`Range: bytes=1000-1999` → `206 Partial Content`), which browsers use to seek in video and audio and to resume downloads. Parsed files are always answered whole.
 
 ## Content Parsing
 

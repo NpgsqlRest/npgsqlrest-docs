@@ -607,7 +607,7 @@ The segmented password hashing ensures long passwords remain secure. An attacker
 
 Security should be built into the architecture, not bolted on. A restricted application role, a separate public schema, `SECURITY DEFINER` functions with a pinned `search_path`, and segmented bcrypt hashing inside the database add up to an application that stays **secure by default** - even when the layer above it is compromised.
 
-And it costs nothing on the other fronts — the same setup keeps its [end-to-end type safety](/blog/end-to-end-static-type-checking-postgresql-typescript) and its [benchmark numbers](/blog/benchmarks-2026-07/npgsqlrest).
+And it costs nothing on the other fronts — the same setup keeps its [end-to-end type safety](/blog/end-to-end-static-type-checking-postgresql-typescript) and its [benchmark numbers](/blog/benchmarks-2026-11/npgsqlrest).
 
 The database is your most trusted component - treat it that way.
 

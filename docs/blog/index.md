@@ -6,9 +6,16 @@ description: "NpgsqlRest blog: tutorials, feature deep dives, benchmarks, and co
 # Blog Posts & Tutorials
 
 <div class="blog-links blog-hero">
-  <a href="/blog/benchmarks-2026-07/" class="featured">
+  <a href="/blog/benchmarks-2026-11/" class="featured">
     <img class="badge" src="https://img.shields.io/badge/New-brightgreen" alt="New">
     <img class="badge" src="https://img.shields.io/badge/Featured-gold" alt="Featured">
+    <strong>PostgreSQL REST API Benchmark, November 2026 — 31 Services, 1,364 Tests</strong>
+    <span>Which is the fastest way to put PostgreSQL behind HTTP? 31 services in 11 platform groups, nine test types including real tables, on a 48-core server with the database, the load generator and the service on separate cores. A series with a ranked chart for every test, a scorecard for every platform, memory, CPU, startup time and lines of code, .NET 10 against .NET 11, and NpgsqlRest 4.1 against 3.21. All code and data public.</span>
+  </a>
+</div>
+
+<div class="blog-links">
+  <a href="/blog/benchmarks-2026-07/" class="featured">
     <strong>PostgreSQL REST API Benchmark, July 2026 — 20 Services, 760 Tests</strong>
     <span>The most controlled benchmark round to date: equalized workers, pools, and CPU budgets across 16 frameworks and 6 NpgsqlRest configurations. A full analysis series — per-framework deep dives, the routine-vs-SQL-files verdict, resource efficiency, and the complete raw dataset</span>
   </a>
