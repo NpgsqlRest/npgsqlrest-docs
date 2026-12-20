@@ -734,6 +734,12 @@ div[class*="language-mermaid"] .shiki {
   margin-left: 0;
 }
 
+.home-news-body .home-news-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
 /* The card sits on the home page and at the end of doc pages, so it stacks
    by its own width, not the viewport's */
 .plume-card {

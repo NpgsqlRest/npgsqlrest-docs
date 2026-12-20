@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, ref } from 'vue'
-import { data as tour } from '../data/plumeTour.data'
+import { data as release } from '../data/plumeRelease.data'
 
 // Compact PlumeSQL card in the doc aside, under "On this page" (desktop only:
 // VitePress shows the aside from 1280px; narrower screens get PlumeNewsCard at
@@ -39,10 +39,10 @@ onBeforeUnmount(close)
     <button
       type="button"
       class="plume-aside-thumb"
-      :aria-label="`Play video: ${tour.title}`"
+      :aria-label="`Play video: ${release.title}`"
       @click="show"
     >
-      <img :src="tour.thumbnail" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+      <img :src="release.thumbnail" alt="" width="1280" height="720" loading="lazy" decoding="async" />
       <span class="plume-aside-play" aria-hidden="true">
         <svg viewBox="0 0 68 48" width="44" height="31">
           <rect width="68" height="48" rx="12" />
@@ -52,16 +52,19 @@ onBeforeUnmount(close)
     </button>
     <p class="plume-aside-title">
       <span class="plume-aside-badge">New</span>
-      <a href="https://github.com/hercstack/plumesql" target="_blank" rel="noopener">PlumeSQL beta</a>
+      <a :href="release.notesUrl" target="_blank" rel="noopener">PlumeSQL {{ release.version }}</a>
     </p>
     <p class="plume-aside-text">
-      Our PostgreSQL IDE that turns SQL into tools. Free, no account. macOS, Windows and Linux.
-      NpgsqlRest integration is coming soon.
+      The development environment for PostgreSQL professionals and AI agents. Free, no account.
+      macOS, Windows and Linux. NpgsqlRest integration is coming soon.
     </p>
-    <a class="plume-aside-link" href="https://github.com/hercstack/plumesql/releases/latest" target="_blank" rel="noopener">Download the beta&nbsp;→</a>
+    <p class="plume-aside-links">
+      <a class="plume-aside-link" :href="release.notesUrl" target="_blank" rel="noopener">What's new&nbsp;→</a>
+      <a class="plume-aside-link" href="https://github.com/hercstack/plumesql/releases/latest" target="_blank" rel="noopener">Download&nbsp;→</a>
+    </p>
 
     <Teleport v-if="open" to="body">
-      <div class="plume-lightbox" role="dialog" aria-modal="true" :aria-label="tour.title" @click.self="close">
+      <div class="plume-lightbox" role="dialog" aria-modal="true" :aria-label="release.title" @click.self="close">
         <div class="plume-lightbox-inner">
           <button ref="closeButton" type="button" class="plume-lightbox-close" aria-label="Close video" @click="close">
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -70,8 +73,8 @@ onBeforeUnmount(close)
           </button>
           <div class="plume-lightbox-player">
             <iframe
-              :src="`https://www.youtube-nocookie.com/embed/${tour.videoId}?autoplay=1&mute=1&rel=0`"
-              :title="tour.title"
+              :src="`https://www.youtube-nocookie.com/embed/${release.videoId}?autoplay=1&mute=1&rel=0`"
+              :title="release.title"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerpolicy="strict-origin-when-cross-origin"
               allowfullscreen
@@ -192,6 +195,13 @@ onBeforeUnmount(close)
   font-size: 12px;
   line-height: 1.5;
   color: var(--vp-c-text-2);
+}
+
+.plume-aside-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
 }
 
 .plume-aside-link {
